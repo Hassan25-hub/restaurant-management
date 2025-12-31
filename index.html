@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Restaurant Operations Management System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen">
+  <div class="card login-card">
+    <h2 data-en="System Login" data-ar="تسجيل الدخول"></h2>
+    <input id="username" placeholder="Username">
+    <input id="password" type="password" placeholder="Password">
+    <label class="show-pass">
+      <input type="checkbox" onclick="togglePassword()">
+      <span data-en="Show Password" data-ar="إظهار كلمة المرور"></span>
+    </label>
+    <select id="roleSelect">
+      <option value="admin">Admin</option>
+      <option value="staff">Staff</option>
+    </select>
+    <button onclick="login()">Login</button>
+    <small>Admin: admin / 1234 | Staff: staff / 1234</small>
+  </div>
+</div>
+
+<!-- SYSTEM -->
+<div id="system" style="display:none;">
+<header>
+  <h1 data-en="Restaurant Operations Management System" data-ar="نظام إدارة عمليات المطعم"></h1>
+  <button onclick="toggleLang()">AR / EN</button>
+</header>
+
+<nav>
+  <a href="#dashboard" data-en="Dashboard" data-ar="لوحة التحكم">Dashboard</a>
+  <a href="#orders" data-en="Orders" data-ar="الطلبات">Orders</a>
+  <a href="#inventory" data-en="Inventory" data-ar="المخزون">Inventory</a>
+  <a href="#analysis" data-en="Analysis" data-ar="تحليل العمليات">Analysis</a>
+  <a href="#capacity" data-en="Capacity" data-ar="الطاقة التشغيلية">Capacity</a>
+  <a href="#layout" data-en="Layout" data-ar="تصميم العمليات">Layout</a>
+  <a href="#reports" data-en="Reports" data-ar="التقارير">Reports</a>
+  <a href="#" onclick="logout()">Logout</a>
+</nav>
+
+<div class="container">
+  <!-- Dashboard -->
+  <div class="card" id="dashboard">
+    <h2 data-en="Dashboard" data-ar="لوحة التحكم"></h2>
+    <div class="grid">
+      <div class="card"><h3 data-en="Orders" data-ar="الطلبات"></h3><div class="kpi" id="kpiOrders">0</div></div>
+      <div class="card"><h3 data-en="Inventory" data-ar="المخزون"></h3><div class="kpi" id="kpiItems">0</div></div>
+      <div class="card"><h3 data-en="Employees" data-ar="الموظفين"></h3><div class="kpi" id="kpiStaff">0</div></div>
+    </div>
+  </div>
+
+  <!-- Orders -->
+  <div class="card" id="orders">
+    <h2 data-en="Order Management" data-ar="إدارة الطلبات"></h2>
+    <input id="orderName" placeholder="Order Name" data-en="Order Name" data-ar="اسم الطلب">
+    <input id="orderTime" type="number" placeholder="Time">
+    <button onclick="addOrder()" data-en="Add" data-ar="إضافة"></button>
+    <table><tbody id="orderTable"></tbody></table>
+  </div>
+
+  <!-- Inventory -->
+  <div class="card" id="inventory">
+    <h2 data-en="Inventory Management" data-ar="إدارة المخزون"></h2>
+    <input id="itemName" placeholder="Item">
+    <input id="itemQty" type="number" placeholder="Qty">
+    <input id="itemMin" type="number" placeholder="Reorder Point">
+    <button onclick="addItem()" data-en="Add Item" data-ar="إضافة مادة"></button>
+    <table><tbody id="inventoryTable"></tbody></table>
+    <p id="ropAlert" style="color:red;font-weight:bold;"></p>
+  </div>
+
+  <!-- EOQ -->
+  <div class="card" id="eoq">
+    <h2>EOQ</h2>
+    <input id="demand" placeholder="Demand">
+    <input id="setup" placeholder="Setup Cost">
+    <input id="holding" placeholder="Holding Cost">
+    <button onclick="calcEOQ()">Calculate</button>
+    <h3 id="eoqResult"></h3>
+  </div>
+
+  <!-- Staff -->
+  <div class="card" id="staff">
+    <h2 data-en="Staff Management" data-ar="إدارة الموظفين"></h2>
+    <input id="staffName" placeholder="Name">
+    <select id="shift"><option>Morning</option><option>Evening</option></select>
+    <button onclick="addStaff()">Add</button>
+    <table><tbody id="staffTable"></tbody></table>
+  </div>
+
+  <!-- Analysis -->
+  <div class="card" id="analysis">
+    <h2 data-en="Operations Analysis" data-ar="تحليل إدارة العمليات"></h2>
+    <ul>
+      <li>ABC Inventory Classification</li>
+      <li>Bottleneck Identification</li>
+      <li>Average Waiting Time</li>
+      <li>Demand Forecasting (Moving Average)</li>
+    </ul>
+  </div>
+
+  <!-- Capacity -->
+  <div class="card" id="capacity">
+    <h2 data-en="Capacity Planning" data-ar="تخطيط الطاقة التشغيلية"></h2>
+    <p>Tables: 20 | Chefs: 4 | Peak Hours Capacity: 80 customers/hour</p>
+  </div>
+
+  <!-- Layout -->
+  <div class="card" id="layout">
+    <h2 data-en="Process & Layout Design" data-ar="تصميم العمليات والتخطيط"></h2>
+    <ul>
+      <li>Kitchen Flow Design</li>
+      <li>Service Blueprint</li>
+      <li>Make or Buy Decisions</li>
+    </ul>
+  </div>
+
+  <!-- Reports -->
+  <div class="card" id="reports">
+    <h2 data-en="Reports" data-ar="التقارير"></h2>
+    <p data-en="All data is saved locally using LocalStorage" data-ar="يتم حفظ جميع البيانات محلياً باستخدام LocalStorage"></p>
+  </div>
+
+</div>
+
+<footer>© 2025 ROMS</footer>
+</div>
+
+<!-- JS -->
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/operations.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/lang.js"></script>
+</body>
+</html>

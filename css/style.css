@@ -1,0 +1,217 @@
+/* ==========================
+   ROOT COLORS
+========================== */
+:root{
+  --primary:#1e3a8a;       /* أزرق غامق */
+  --secondary:#f59e0b;     /* برتقالي */
+  --bg:#f3f4f6;            /* خلفية فاتحة */
+  --card:#ffffff;           /* خلفية الكروت */
+  --dark:#111827;           /* أسود داكن */
+  --light:#e5e7eb;         /* خلفية داخلية */
+}
+
+/* ==========================
+   RESET & BASE
+========================== */
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
+body{background:var(--bg);color:var(--dark);line-height:1.5;}
+h1,h2,h3{color:var(--primary);margin-bottom:10px;}
+button{cursor:pointer;transition:0.3s;}
+
+/* ==========================
+   HEADER
+========================== */
+header{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:#fff;
+  padding:30px;
+  text-align:center;
+  box-shadow:0 4px 15px rgba(0,0,0,0.2);
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+header button{
+  margin-top:15px;
+  padding:8px 16px;
+  border:none;
+  border-radius:6px;
+  background:#fff;
+  color:var(--primary);
+  font-weight:bold;
+}
+header button:hover{
+  background:var(--light);
+}
+
+/* ==========================
+   NAVIGATION
+========================== */
+nav{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  background:var(--primary);
+  padding:12px 0;
+}
+nav a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+  padding:8px 16px;
+  border-radius:8px;
+  position:relative;
+}
+nav a:hover{
+  background:var(--secondary);
+  color:#fff;
+  transform:scale(1.05);
+}
+nav a.active{
+  background:var(--secondary);
+}
+
+/* ==========================
+   CONTAINER & GRID
+========================== */
+.container{
+  max-width:1200px;
+  margin:20px auto;
+  padding:0 20px;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:25px;
+}
+
+/* ==========================
+   CARD
+========================== */
+.card{
+  background:var(--card);
+  border-radius:15px;
+  padding:25px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* ==========================
+   GRID INSIDE CARDS
+========================== */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+/* ==========================
+   TABLES
+========================== */
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:15px;
+  font-size:14px;
+}
+table th, table td{
+  border:1px solid var(--light);
+  padding:10px;
+  text-align:center;
+}
+table th{
+  background:var(--bg);
+  color:var(--primary);
+}
+table tr:nth-child(even){
+  background:var(--light);
+}
+
+/* ==========================
+   INPUTS & BUTTONS
+========================== */
+input,select,button{
+  padding:10px;
+  margin:6px 0;
+  border-radius:8px;
+  border:1px solid var(--light);
+  font-size:14px;
+  width:100%;
+  outline:none;
+}
+input:focus,select:focus{
+  border-color:var(--secondary);
+  box-shadow:0 0 5px rgba(245,158,11,0.5);
+}
+button{
+  background:var(--secondary);
+  color:#fff;
+  border:none;
+  font-weight:bold;
+}
+button:hover{
+  background:var(--primary);
+  transform:scale(1.05);
+}
+
+/* ==========================
+   FOOTER
+========================== */
+footer{
+  background:var(--dark);
+  color:#fff;
+  text-align:center;
+  padding:25px;
+  margin-top:40px;
+  border-top:4px solid var(--secondary);
+}
+
+/* ==========================
+   KPI
+========================== */
+.kpi{
+  font-size:30px;
+  font-weight:bold;
+  color:var(--secondary);
+  text-align:center;
+  margin-top:10px;
+}
+
+/* ==========================
+   LOGIN SCREEN
+========================== */
+#loginScreen{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+}
+.login-card{
+  max-width:400px;
+  width:100%;
+  background:var(--card);
+  padding:30px;
+  border-radius:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+.login-card input, .login-card select{
+  margin-bottom:15px;
+}
+.show-pass{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+@media (max-width:768px){
+  .grid{grid-template-columns:1fr;}
+  nav{flex-direction:column;}
+}
